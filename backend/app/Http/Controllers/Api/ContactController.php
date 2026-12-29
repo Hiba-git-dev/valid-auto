@@ -20,9 +20,9 @@ class ContactController extends Controller
         // Send email (or store in DB if you prefer)
         Mail::raw(
             "Nouveau message de : {$validated['nom']}\nEmail: {$validated['email']}\nTéléphone: {$validated['telephone']}\nAdresse: {$validated['adresse']}",
-            function ($message) use ($validated) {
+            function ($message) {
                 $message->to(config('mail.admin_email'))
-                        ->subject('Nouveau message de contact');
+                    ->subject('Nouveau message de contact');
             }
         );
 

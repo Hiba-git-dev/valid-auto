@@ -27,27 +27,27 @@ class AuthController extends Controller
 
         return response()->json([
             'user' => $user,
-            'token' => $token
+            'token' => $token,
         ], 201);
     }
 
     public function login(Request $request)
     {
         $fields = $request->validate([
-            'email'    => 'required|string|email',
+            'email' => 'required|string|email',
             'password' => 'required|string',
         ]);
 
         $client = Client::where('email', $fields['email'])->first();
 
-        if (!$client || !Hash::check($fields['password'], $client->password)) {
+        if (! $client || ! Hash::check($fields['password'], $client->password)) {
             return response()->json(['message' => 'Invalid credentials'], 401);
         }
 
         $token = $client->createToken('apptoken')->plainTextToken;
 
         return response()->json([
-            'user'  => $client,
+            'user' => $client,
             'token' => $token,
         ], 200);
     }

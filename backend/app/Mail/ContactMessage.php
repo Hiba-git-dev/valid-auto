@@ -20,6 +20,6 @@ class ContactMessage extends Mailable
     public function build()
     {
         return $this->subject('Nouveau message depuis le site ValidAuto')
-                    ->view('emails.contact');
+            ->view('emails.contact');
     }
 }

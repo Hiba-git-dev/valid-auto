@@ -10,8 +10,8 @@ return new class extends Migration
     {
         Schema::table('rendez_vous', function (Blueprint $table) {
             $table->enum('statut', ['en_attente', 'confirmé', 'annulé'])
-                  ->default('en_attente')
-                  ->after('client_id');
+                ->default('en_attente')
+                ->after('client_id');
         });
     }
 

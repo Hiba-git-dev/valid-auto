@@ -8,6 +8,8 @@ use Illuminate\Database\Eloquent\Model;
 class Contact extends Model
 {
     use HasFactory;
-    protected $table='contacts';
-    protected $fillable=['nom','email','telephone','adresse'];
+
+    protected $table = 'contacts';
+
+    protected $fillable = ['nom', 'email', 'telephone', 'adresse'];
 }

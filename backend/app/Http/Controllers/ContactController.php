@@ -2,21 +2,21 @@
 
 namespace App\Http\Controllers;
 
-use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Mail;
-use Illuminate\Support\Facades\Log;
 use App\Mail\ContactMessage;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\Mail;
 
 class ContactController extends Controller
 {
     public function send(Request $request)
     {
         $request->validate([
-            'nom'       => 'required|string|max:255',
-            'email'     => 'required|email|max:255',
+            'nom' => 'required|string|max:255',
+            'email' => 'required|email|max:255',
             'telephone' => 'nullable|string|max:50',
-            'adresse'   => 'nullable|string|max:255',
-            'message'   => 'required|string|max:1000',
+            'adresse' => 'nullable|string|max:255',
+            'message' => 'required|string|max:1000',
         ]);
 
         $details = $request->only(['nom', 'email', 'telephone', 'adresse', 'message']);
@@ -28,7 +28,7 @@ class ContactController extends Controller
             $mailSent = true;
         } catch (\Exception $e) {
             // Log l'erreur sans planter l'API
-            Log::error('Erreur envoi email contact : ' . $e->getMessage(), $details);
+            Log::error('Erreur envoi email contact : '.$e->getMessage(), $details);
         }
 
         return response()->json([

@@ -10,12 +10,11 @@ return new class extends Migration
      * Run the migrations.
      */
     public function up()
-{
-    Schema::table('clients', function (Blueprint $table) {
-        $table->string('password')->after('email');
-    });
-}
-
+    {
+        Schema::table('clients', function (Blueprint $table) {
+            $table->string('password')->after('email');
+        });
+    }
 
     /**
      * Reverse the migrations.
