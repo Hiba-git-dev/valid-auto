@@ -21,7 +21,7 @@ class ContactController extends Controller
         Mail::raw(
             "Nouveau message de : {$validated['nom']}\nEmail: {$validated['email']}\nTéléphone: {$validated['telephone']}\nAdresse: {$validated['adresse']}",
             function ($message) use ($validated) {
-                $message->to('alimejber055@gmail.com')  // Replace with your actual email
+                $message->to(config('mail.admin_email'))
                         ->subject('Nouveau message de contact');
             }
         );
