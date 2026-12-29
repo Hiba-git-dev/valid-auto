@@ -1,0 +1,7 @@
+vendor
+node_modules
+.env
+.env.*
+bootstrap/cache/*.php
+storage/logs/*
+database/*.sqlite
