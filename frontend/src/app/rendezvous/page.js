@@ -7,6 +7,7 @@ import DatePicker from "react-datepicker";
 import "react-datepicker/dist/react-datepicker.css";
 import { useRouter } from "next/navigation";
 import PaymentModal from "../components/PaymentModal";
+import { API_URL } from "@/lib/api";
 
 // Scroll animation hook
 function useAnimateOnScroll(ref, className, delay = 0) {
@@ -64,7 +65,7 @@ export default function Rendezvous() {
     if (!loadingAuth) {
       import("bootstrap/dist/js/bootstrap.bundle.min.js");
       axios
-        .get("http://127.0.0.1:8000/api/available-dates")
+        .get(`${API_URL}/api/available-dates`)
         .then((res) =>
           setAvailableDates(
             res.data.map((d) => {
@@ -107,7 +108,7 @@ export default function Rendezvous() {
 };
 
       const res = await axios.post(
-        "http://127.0.0.1:8000/api/rendezvous",
+        `${API_URL}/api/rendezvous`,
         payload,
         {
           headers: { Authorization: `Bearer ${token}`, Accept: "application/json" },
@@ -266,7 +267,7 @@ export default function Rendezvous() {
                           try {
                             const token = localStorage.getItem("token");
                             const res = await axios.get(
-                              `http://127.0.0.1:8000/api/available-hours?date=${date.toISOString().split('T')[0]}`,
+                              `${API_URL}/api/available-hours?date=${date.toISOString().split('T')[0]}`,
                               { headers: { Authorization: `Bearer ${token}` } }
                             );
                             setAvailableHours(res.data);

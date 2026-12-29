@@ -4,6 +4,7 @@ import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faCar, faEnvelope, faLock, faEye, faEyeSlash, faArrowRight, faShieldAlt, faClock, faStar } from "@fortawesome/free-solid-svg-icons";
+import { API_URL } from "@/lib/api";
 
 const InputField = ({ icon, type, name, placeholder, value, onChange, extra }) => {
   const [focused, setFocused] = useState(false);
@@ -54,7 +55,7 @@ export default function LoginPage() {
     setError("");
     setSubmitting(true);
     try {
-      const res = await fetch("http://127.0.0.1:8000/api/login", {
+      const res = await fetch(`${API_URL}/api/login`, {
         method: "POST",
         headers: { "Content-Type": "application/json", Accept: "application/json" },
         body: JSON.stringify(form),

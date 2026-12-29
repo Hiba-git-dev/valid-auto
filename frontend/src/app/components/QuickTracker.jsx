@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faSearch, faCar, faCalendarAlt, faClock, faCheckCircle, faHourglassHalf, faTimesCircle, faFileAlt, faTools } from '@fortawesome/free-solid-svg-icons';
+import { API_URL } from "@/lib/api";
 
 export default function QuickTracker() {
   const [matricule, setMatricule] = useState('');
@@ -21,7 +22,7 @@ export default function QuickTracker() {
     setResult(null);
 
     try {
-      const res = await fetch(`http://127.0.0.1:8000/api/tracker?matricule=${encodeURIComponent(query.trim())}`);
+      const res = await fetch(`${API_URL}/api/tracker?matricule=${encodeURIComponent(query.trim())}`);
       const data = await res.json();
       if (!res.ok) {
         setError(data.message || 'Aucun dossier trouvé pour ce matricule.');

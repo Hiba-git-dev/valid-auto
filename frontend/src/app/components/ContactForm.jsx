@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { API_URL } from "@/lib/api";
 
 export default function ContactForm() {
   const [formData, setFormData] = useState({
@@ -19,7 +20,7 @@ export default function ContactForm() {
     e.preventDefault();
 
     try {
-      const res = await fetch("http://127.0.0.1:8000/api/contact", {
+      const res = await fetch(`${API_URL}/api/contact`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(formData),
