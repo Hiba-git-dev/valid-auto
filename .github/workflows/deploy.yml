@@ -1,0 +1,52 @@
+name: Deploy
+
+on:
+  workflow_run:
+    workflows: ["Publish images"]
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      sha:
+        description: SHA complet de la version à relancer
+        required: true
+
+permissions:
+  contents: read
+  packages: read
+
+jobs:
+  deploy:
+    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    env:
+      TAG: ${{ inputs.sha || github.event.workflow_run.head_sha }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ env.TAG }}
+      - uses: docker/login-action@v4
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - name: Préparer la configuration
+        run: |
+          REPO="ghcr.io/${GITHUB_REPOSITORY,,}"
+          {
+            echo "BACKEND_IMAGE=$REPO-backend:$TAG"
+            echo "FRONTEND_IMAGE=$REPO-frontend:$TAG"
+            echo "APP_KEY=base64:$(openssl rand -base64 32)"
+            echo "DB_PASSWORD=$(openssl rand -hex 16)"
+            echo "DB_ROOT_PASSWORD=$(openssl rand -hex 16)"
+          } > .env
+      - run: docker compose pull
+      - run: docker compose up -d --no-build
+      - name: Tests de fumée
+        run: |
+          curl -fsS --retry 30 --retry-delay 5 --retry-all-errors http://localhost:8080/api/available-dates > /dev/null
+          curl -fsS --retry 30 --retry-delay 5 --retry-all-errors http://localhost:3000 > /dev/null
+          code=$(curl -s -o /dev/null -w "%{http_code}" -H "Accept: application/json" http://localhost:8080/api/rendezvous)
+          test "$code" = "401"
+      - if: failure()
+        run: docker compose logs
