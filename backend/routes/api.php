@@ -14,7 +14,6 @@ Route::post('/register-client', [ClientController::class, 'register']);
 Route::post('/register', [AuthController::class, 'register']);
 Route::post('/login', [AuthController::class, 'login']);
 
-Route::get('/rendezvous', [RendezVousController::class, 'index']);
 Route::get('/available-dates', [RendezVousController::class, 'availableDates']);
 Route::get('/tracker', [RendezVousController::class, 'trackMatricule']);
 Route::post('/contact', [ContactController::class, 'send']);
@@ -40,4 +39,9 @@ Route::middleware('auth:api')->group(function () {
         Route::put('/profil',                 [ClientDashboardController::class, 'updateProfil']);
         Route::put('/password',               [ClientDashboardController::class, 'changePassword']);
     });
+});
+
+// Admin routes (require Sanctum token + admin role)
+Route::middleware(['auth:sanctum', 'admin'])->group(function () {
+    Route::get('/rendezvous', [RendezVousController::class, 'index']);
 });
