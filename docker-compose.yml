@@ -1,0 +1,66 @@
+x-backend: &backend
+  image: ${BACKEND_IMAGE:-validauto-backend}
+  environment:
+    APP_KEY: ${APP_KEY}
+    APP_ENV: local
+    APP_URL: http://localhost:8080
+    FRONTEND_URL: http://localhost:3000
+    DB_CONNECTION: mysql
+    DB_HOST: mysql
+    DB_PORT: 3306
+    DB_DATABASE: validauto
+    DB_USERNAME: validauto
+    DB_PASSWORD: ${DB_PASSWORD}
+    MAIL_MAILER: smtp
+    MAIL_HOST: mailpit
+    MAIL_PORT: 1025
+    LOG_CHANNEL: stderr
+
+services:
+  mysql:
+    image: mysql:8.4
+    environment:
+      MYSQL_DATABASE: validauto
+      MYSQL_USER: validauto
+      MYSQL_PASSWORD: ${DB_PASSWORD}
+      MYSQL_ROOT_PASSWORD: ${DB_ROOT_PASSWORD}
+    volumes:
+      - db_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -uroot -p$$MYSQL_ROOT_PASSWORD"]
+      interval: 5s
+      retries: 30
+
+  migrate:
+    <<: *backend
+    pull_policy: never
+    command: php artisan migrate --force
+    depends_on:
+      mysql:
+        condition: service_healthy
+
+  backend:
+    <<: *backend
+    build: ./backend
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+
+  nginx:
+    image: nginx:alpine
+    ports: ["8080:80"]
+    volumes:
+      - ./docker/nginx.conf:/etc/nginx/conf.d/default.conf:ro
+    depends_on: [backend]
+
+  frontend:
+    image: ${FRONTEND_IMAGE:-validauto-frontend}
+    build: ./frontend
+    ports: ["3000:3000"]
+
+  mailpit:
+    image: axllent/mailpit
+    ports: ["8025:8025"]
+
+volumes:
+  db_data:
