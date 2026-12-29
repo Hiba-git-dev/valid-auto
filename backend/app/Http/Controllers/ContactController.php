@@ -24,7 +24,7 @@ class ContactController extends Controller
         // Tentative d'envoi email — erreur gérée pour ne pas retourner 500
         $mailSent = false;
         try {
-            Mail::to('ouahmanehiba2@gmail.com')->send(new ContactMessage($details));
+            Mail::to(config('mail.admin_email'))->send(new ContactMessage($details));
             $mailSent = true;
         } catch (\Exception $e) {
             // Log l'erreur sans planter l'API

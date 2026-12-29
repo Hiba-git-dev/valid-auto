@@ -113,7 +113,7 @@ class RendezVousController extends Controller
 
     // 2️⃣ Notification à l'admin
     try {
-        Mail::to(config('mail.admin_email', 'alimejber055@gmail.com'))
+        Mail::to(config('mail.admin_email'))
             ->send(new NouveauRdvAdmin($rdvData));
     } catch (\Exception $e) {
         Log::warning('Email notification admin non envoyé : ' . $e->getMessage());
