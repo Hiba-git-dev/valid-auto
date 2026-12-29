@@ -2,35 +2,35 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\Voiture;
 use App\Models\Client;
+use App\Models\Voiture;
 use Illuminate\Http\Request;
 
 class VoitureController extends Controller
 {
     public function index(Request $request)
-{
-    $search = $request->input('search');
+    {
+        $search = $request->input('search');
 
-    $voitures = Voiture::with('client')
-        ->when($search, function ($query, $search) {
-            $query->where('marque', 'LIKE', "%{$search}%")
-                //   ->orWhere('matricule', 'LIKE', "%{$search}%")
-                  ->orWhereHas('client', function ($q) use ($search) {
-                      $q->where('nom', 'LIKE', "%{$search}%");
-                  });
-        })
-        ->orderBy('marque')
-        ->get();
+        $voitures = Voiture::with('client')
+            ->when($search, function ($query, $search) {
+                $query->where('marque', 'LIKE', "%{$search}%")
+                    //   ->orWhere('matricule', 'LIKE', "%{$search}%")
+                    ->orWhereHas('client', function ($q) use ($search) {
+                        $q->where('nom', 'LIKE', "%{$search}%");
+                    });
+            })
+            ->orderBy('marque')
+            ->get();
 
-    return view('voitures.index', compact('voitures', 'search'));
-}
-
+        return view('voitures.index', compact('voitures', 'search'));
+    }
 
     public function create()
     {
         // On récupère tous les clients pour le select client
         $clients = Client::all();
+
         return view('voitures.create', compact('clients'));
     }
 
@@ -56,6 +56,7 @@ class VoitureController extends Controller
     public function edit(Voiture $voiture)
     {
         $clients = Client::all();
+
         return view('voitures.edit', compact('voiture', 'clients'));
     }
 
@@ -76,6 +77,7 @@ class VoitureController extends Controller
     public function destroy(Voiture $voiture)
     {
         $voiture->delete();
+
         return redirect()->route('voitures.index')->with('success', 'Voiture supprimée avec succès.');
     }
 }

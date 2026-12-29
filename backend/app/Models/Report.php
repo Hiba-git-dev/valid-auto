@@ -1,4 +1,5 @@
 <?php
+
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -11,7 +12,7 @@ class Report extends Model
     protected $fillable = [
         'rendezvous_id', 'client_name', 'car_marque', 'car_model',
         'matricule', 'kilometrage', 'year', 'requete',
-        'work_duration', 'modifications', 'price'
+        'work_duration', 'modifications', 'price',
     ];
 
     public function rendezvous()

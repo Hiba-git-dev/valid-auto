@@ -2,13 +2,12 @@
 
 namespace Database\Seeders;
 
-use Illuminate\Database\Seeder;
-use Illuminate\Support\Facades\Hash;
 use App\Models\Client;
 use App\Models\RendezVous;
 use App\Models\Report;
 use App\Models\User;
-use Carbon\Carbon;
+use Illuminate\Database\Seeder;
+use Illuminate\Support\Facades\Hash;
 
 class DatabaseSeeder extends Seeder
 {
@@ -20,7 +19,7 @@ class DatabaseSeeder extends Seeder
         User::updateOrCreate(
             ['email' => 'admin@validauto.ma'],
             [
-                'name'     => 'Admin ValidAuto',
+                'name' => 'Admin ValidAuto',
                 'password' => Hash::make('admin1234'),
             ]
         );
@@ -52,10 +51,10 @@ class DatabaseSeeder extends Seeder
             } else {
                 // Nouveau client → booted() appliquera bcrypt automatiquement
                 $createdClients[] = Client::create([
-                    'nom'       => $c['nom'],
-                    'email'     => $c['email'],
+                    'nom' => $c['nom'],
+                    'email' => $c['email'],
                     'telephone' => $c['telephone'],
-                    'password'  => 'client1234', // sera hashé par booted()
+                    'password' => 'client1234', // sera hashé par booted()
                 ]);
             }
         }
@@ -63,10 +62,10 @@ class DatabaseSeeder extends Seeder
         // ═══════════════════════════════════════
         // 3. RENDEZ-VOUS
         // ═══════════════════════════════════════
-        $services  = ['Visite technique', 'Vidange', 'Pneumatiques'];
-        $marques   = ['Dacia', 'Renault', 'Peugeot', 'Volkswagen', 'Toyota', 'Hyundai', 'Ford'];
-        $heures    = ['08:00', '09:00', '10:00', '11:00', '13:00', '14:00', '15:00', '16:00'];
-        $statuts   = ['en_attente', 'confirmé', 'annulé'];
+        $services = ['Visite technique', 'Vidange', 'Pneumatiques'];
+        $marques = ['Dacia', 'Renault', 'Peugeot', 'Volkswagen', 'Toyota', 'Hyundai', 'Ford'];
+        $heures = ['08:00', '09:00', '10:00', '11:00', '13:00', '14:00', '15:00', '16:00'];
+        $statuts = ['en_attente', 'confirmé', 'annulé'];
 
         $rdvData = [
             // Passés — confirmés → auront des rapports
@@ -89,18 +88,18 @@ class DatabaseSeeder extends Seeder
         foreach ($rdvData as $r) {
             $client = $createdClients[$r['client']];
             $rdv = RendezVous::create([
-                'nom'         => $client->nom,
-                'email'       => $client->email,
-                'service'     => $r['service'],
-                'date'        => $r['date']->format('Y-m-d'),
-                'hour'        => $r['heure'],
-                'marque'      => $r['marque'],
-                'year'        => $r['year'],
-                'matricule'   => $r['matricule'],
+                'nom' => $client->nom,
+                'email' => $client->email,
+                'service' => $r['service'],
+                'date' => $r['date']->format('Y-m-d'),
+                'hour' => $r['heure'],
+                'marque' => $r['marque'],
+                'year' => $r['year'],
+                'matricule' => $r['matricule'],
                 'kilometrage' => $r['km'],
-                'requete'     => null,
-                'client_id'   => $client->id,
-                'statut'      => $r['statut'],
+                'requete' => null,
+                'client_id' => $client->id,
+                'statut' => $r['statut'],
             ]);
             $createdRdvs[] = ['rdv' => $rdv, 'statut' => $r['statut'], 'date' => $r['date']];
         }
@@ -113,31 +112,31 @@ class DatabaseSeeder extends Seeder
             [
                 'work_duration' => '2h30',
                 'modifications' => "Contrôle complet effectué.\n- Freins : usure normale (40%)\n- Pneus avant : remplacement recommandé\n- Huile moteur : niveau correct\n- Filtres : changement effectué\n- Éclairage : fonctionnel",
-                'price'         => 450.00,
+                'price' => 450.00,
             ],
             // rdv index 1 — Vidange Renault
             [
                 'work_duration' => '1h00',
                 'modifications' => "Vidange complète réalisée.\n- Huile moteur 5W40 : remplacée (5L)\n- Filtre à huile : remplacé\n- Filtre à air : nettoyé\n- Niveaux vérifiés et complétés",
-                'price'         => 280.00,
+                'price' => 280.00,
             ],
             // rdv index 2 — Pneumatiques Peugeot
             [
                 'work_duration' => '1h30',
                 'modifications' => "Remplacement pneumatiques.\n- 4 pneus Michelin Energy Saver 205/55 R16 montés\n- Équilibrage et géométrie vérifiés\n- Pression gonflage : 2.2 bars",
-                'price'         => 1800.00,
+                'price' => 1800.00,
             ],
             // rdv index 3 — Visite technique Volkswagen
             [
                 'work_duration' => '2h00',
                 'modifications' => "Visite technique réussie.\n- Châssis : bon état\n- Suspension : légère usure, surveiller\n- Direction : correcte\n- Système électrique : OK\n- Climatisation : rechargée",
-                'price'         => 350.00,
+                'price' => 350.00,
             ],
             // rdv index 4 — Vidange Toyota
             [
                 'work_duration' => '0h45',
                 'modifications' => "Vidange préventive effectuée.\n- Huile moteur 0W20 Full Synthetic : remplacée\n- Filtre à huile neuf\n- Remplissage liquide de frein\n- Contrôle batterie : 78% charge",
-                'price'         => 320.00,
+                'price' => 320.00,
             ],
         ];
 
@@ -147,16 +146,16 @@ class DatabaseSeeder extends Seeder
             if ($createdRdvs[$i]['statut'] === 'confirmé') {
                 Report::create([
                     'rendezvous_id' => $rdv->id,
-                    'client_name'   => $rdv->nom,
-                    'car_marque'    => $rdv->marque,
-                    'car_model'     => $rdv->marque . ' ' . $rdv->year,
-                    'matricule'     => $rdv->matricule,
-                    'kilometrage'   => $rdv->kilometrage,
-                    'year'          => $rdv->year,
-                    'requete'       => $rdv->requete,
+                    'client_name' => $rdv->nom,
+                    'car_marque' => $rdv->marque,
+                    'car_model' => $rdv->marque.' '.$rdv->year,
+                    'matricule' => $rdv->matricule,
+                    'kilometrage' => $rdv->kilometrage,
+                    'year' => $rdv->year,
+                    'requete' => $rdv->requete,
                     'work_duration' => $rapData['work_duration'],
                     'modifications' => $rapData['modifications'],
-                    'price'         => $rapData['price'],
+                    'price' => $rapData['price'],
                 ]);
             }
         }

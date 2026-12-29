@@ -2,10 +2,10 @@
 
 namespace App\Http\Controllers;
 
-use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Hash;
 use App\Models\RendezVous;
 use App\Models\Report;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Hash;
 
 class ClientDashboardController extends Controller
 {
@@ -17,21 +17,21 @@ class ClientDashboardController extends Controller
     {
         $client = $request->user();
 
-        $totalRdv     = RendezVous::where('client_id', $client->id)->count();
-        $upcomingRdv  = RendezVous::where('client_id', $client->id)
-                            ->where('date', '>=', now())
-                            ->count();
-        $pastRdv      = RendezVous::where('client_id', $client->id)
-                            ->where('date', '<', now())
-                            ->count();
+        $totalRdv = RendezVous::where('client_id', $client->id)->count();
+        $upcomingRdv = RendezVous::where('client_id', $client->id)
+            ->where('date', '>=', now())
+            ->count();
+        $pastRdv = RendezVous::where('client_id', $client->id)
+            ->where('date', '<', now())
+            ->count();
         $totalReports = Report::whereHas('rendezvous', function ($q) use ($client) {
-                            $q->where('client_id', $client->id);
-                        })->count();
+            $q->where('client_id', $client->id);
+        })->count();
 
         return response()->json([
-            'total_rdv'     => $totalRdv,
-            'upcoming_rdv'  => $upcomingRdv,
-            'past_rdv'      => $pastRdv,
+            'total_rdv' => $totalRdv,
+            'upcoming_rdv' => $upcomingRdv,
+            'past_rdv' => $pastRdv,
             'total_reports' => $totalReports,
         ]);
     }
@@ -61,11 +61,11 @@ class ClientDashboardController extends Controller
         $client = $request->user();
 
         $reports = Report::whereHas('rendezvous', function ($q) use ($client) {
-                        $q->where('client_id', $client->id);
-                    })
-                    ->with('rendezvous')
-                    ->orderBy('created_at', 'desc')
-                    ->get();
+            $q->where('client_id', $client->id);
+        })
+            ->with('rendezvous')
+            ->orderBy('created_at', 'desc')
+            ->get();
 
         return response()->json($reports);
     }
@@ -85,7 +85,7 @@ class ClientDashboardController extends Controller
             ->with('rendezvous')
             ->first();
 
-        if (!$report) {
+        if (! $report) {
             return response()->json(['message' => 'Rapport introuvable'], 404);
         }
 
@@ -107,7 +107,7 @@ class ClientDashboardController extends Controller
             ->with('rendezvous')
             ->first();
 
-        if (!$report) {
+        if (! $report) {
             return response()->json(['message' => 'Rapport introuvable'], 404);
         }
 
@@ -122,6 +122,7 @@ class ClientDashboardController extends Controller
     {
         $client = $request->user();
         $voitures = $client->voitures()->orderBy('created_at', 'desc')->get();
+
         return response()->json($voitures);
     }
 
@@ -143,7 +144,7 @@ class ClientDashboardController extends Controller
         $client = $request->user();
 
         $validated = $request->validate([
-            'nom'       => 'sometimes|string|max:255',
+            'nom' => 'sometimes|string|max:255',
             'telephone' => 'sometimes|string|max:20',
         ]);
 
@@ -151,7 +152,7 @@ class ClientDashboardController extends Controller
 
         return response()->json([
             'message' => 'Profil mis à jour avec succès',
-            'user'    => $client->fresh(),
+            'user' => $client->fresh(),
         ]);
     }
 
@@ -164,10 +165,10 @@ class ClientDashboardController extends Controller
         $client = $request->user();
 
         $rdv = RendezVous::where('id', $id)
-                    ->where('client_id', $client->id)
-                    ->first();
+            ->where('client_id', $client->id)
+            ->first();
 
-        if (!$rdv) {
+        if (! $rdv) {
             return response()->json(['message' => 'Rendez-vous introuvable.'], 404);
         }
 
@@ -175,7 +176,7 @@ class ClientDashboardController extends Controller
             return response()->json(['message' => 'Ce rendez-vous est déjà annulé.'], 422);
         }
 
-        if (new \DateTime($rdv->date) < new \DateTime()) {
+        if (new \DateTime($rdv->date) < new \DateTime) {
             return response()->json(['message' => 'Impossible d\'annuler un rendez-vous passé.'], 422);
         }
 
@@ -194,10 +195,10 @@ class ClientDashboardController extends Controller
 
         $request->validate([
             'current_password' => 'required|string',
-            'password'         => 'required|string|min:6|confirmed',
+            'password' => 'required|string|min:6|confirmed',
         ]);
 
-        if (!Hash::check($request->current_password, $client->password)) {
+        if (! Hash::check($request->current_password, $client->password)) {
             return response()->json(['message' => 'Mot de passe actuel incorrect'], 422);
         }
 

@@ -7,9 +7,11 @@ use Illuminate\Http\Request;
 
 class ContactMessageController extends Controller
 {
-    public function index() {
+    public function index()
+    {
         return Contact::all();
     }
+
     public function store(Request $request)
     {
         $validated = $request->validate([

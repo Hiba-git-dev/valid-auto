@@ -3,9 +3,8 @@
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\ClientController;
 use App\Http\Controllers\ClientDashboardController;
-use App\Http\Controllers\RendezVousController;
 use App\Http\Controllers\ContactController;
-use App\Http\Controllers\ContactMessageController;
+use App\Http\Controllers\RendezVousController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
@@ -28,16 +27,16 @@ Route::middleware('auth:api')->group(function () {
 
     // ── Client Dashboard ──
     Route::prefix('dashboard')->group(function () {
-        Route::get('/stats',                 [ClientDashboardController::class, 'stats']);
-        Route::get('/rendezvous',             [ClientDashboardController::class, 'mesRendezvous']);
-        Route::delete('/rendezvous/{id}',     [ClientDashboardController::class, 'annulerRdv']);
-        Route::get('/rapports',               [ClientDashboardController::class, 'mesRapports']);
-        Route::get('/rapports/{id}',          [ClientDashboardController::class, 'unRapport']);
-        Route::get('/rapports/{id}/pdf',      [ClientDashboardController::class, 'telechargerRapport']);
-        Route::get('/voitures',               [ClientDashboardController::class, 'mesVoitures']);
-        Route::get('/profil',                 [ClientDashboardController::class, 'profil']);
-        Route::put('/profil',                 [ClientDashboardController::class, 'updateProfil']);
-        Route::put('/password',               [ClientDashboardController::class, 'changePassword']);
+        Route::get('/stats', [ClientDashboardController::class, 'stats']);
+        Route::get('/rendezvous', [ClientDashboardController::class, 'mesRendezvous']);
+        Route::delete('/rendezvous/{id}', [ClientDashboardController::class, 'annulerRdv']);
+        Route::get('/rapports', [ClientDashboardController::class, 'mesRapports']);
+        Route::get('/rapports/{id}', [ClientDashboardController::class, 'unRapport']);
+        Route::get('/rapports/{id}/pdf', [ClientDashboardController::class, 'telechargerRapport']);
+        Route::get('/voitures', [ClientDashboardController::class, 'mesVoitures']);
+        Route::get('/profil', [ClientDashboardController::class, 'profil']);
+        Route::put('/profil', [ClientDashboardController::class, 'updateProfil']);
+        Route::put('/password', [ClientDashboardController::class, 'changePassword']);
     });
 });
 
