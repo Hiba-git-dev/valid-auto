@@ -11,9 +11,10 @@ import {
   faExclamationTriangle, faShieldAlt, faInfoCircle, faTicketAlt, faCreditCard
 } from "@fortawesome/free-solid-svg-icons";
 import PaymentModal from "../components/PaymentModal";
+import { API_URL } from "@/lib/api";
 
 
-const API = "http://127.0.0.1:8000/api";
+const API = `${API_URL}/api`;
 
 const getToken = () => typeof window !== 'undefined' ? localStorage.getItem('token') : null;
 const getUser  = () => {

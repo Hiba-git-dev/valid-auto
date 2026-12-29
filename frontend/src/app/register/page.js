@@ -4,6 +4,7 @@ import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faCar, faEnvelope, faLock, faEye, faEyeSlash, faUser, faPhone, faArrowRight, faCheckCircle, faStar, faClock } from "@fortawesome/free-solid-svg-icons";
+import { API_URL } from "@/lib/api";
 
 const InputField = ({ icon, type, name, placeholder, value, onChange, required = true, extra }) => {
   const [focused, setFocused] = useState(false);
@@ -48,7 +49,7 @@ export default function RegisterPage() {
     }
     setSubmitting(true);
     try {
-      const res = await fetch("http://127.0.0.1:8000/api/register-client", {
+      const res = await fetch(`${API_URL}/api/register-client`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ nom: form.name, email: form.email, telephone: form.telephone, password: form.password, password_confirmation: form.password_confirmation }),

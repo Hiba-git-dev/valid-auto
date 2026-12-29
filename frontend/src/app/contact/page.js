@@ -2,6 +2,7 @@
 import { useState } from "react";
 import Navbar from "../components/navbar";
 import Footer from "../components/footer";
+import { API_URL } from "@/lib/api";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import {
   faCar, faMapMarkerAlt, faPhone, faEnvelope, faClock,
@@ -65,7 +66,7 @@ export default function Contact() {
     setSubmitting(true);
     setStatus(null);
     try {
-      const res = await fetch("http://127.0.0.1:8000/api/contact", {
+      const res = await fetch(`${API_URL}/api/contact`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(form),
