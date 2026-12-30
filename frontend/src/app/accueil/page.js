@@ -70,7 +70,6 @@ export default function Accueil() {
       title: "Votre voiture mérite",
       highlight: "le meilleur.",
       sub: "Contrôle technique rapide, précis et certifié. 15 ans d'excellence à votre service à Fès.",
-      car: "/img/carousel-1.png",
     },
     {
       bg: "/img/carousel-bg-2.jpg",
@@ -78,7 +77,6 @@ export default function Accueil() {
       title: "Des experts à",
       highlight: "votre service.",
       sub: "Diagnostic complet, entretien moteur, pneumatiques et vidange réalisés par nos 20 techniciens certifiés.",
-      car: "/img/carousel-2.png",
     },
   ];
 
@@ -229,25 +227,6 @@ export default function Accueil() {
                     <span style={{ color: '#888', fontSize: '0.78rem', fontWeight: 500 }}>{b.text}</span>
                   </div>
                 ))}
-              </div>
-            </div>
-
-            {/* Right — car image */}
-            <div className="col-lg-6 d-none d-lg-flex justify-content-center align-items-center">
-              <div style={{ position: 'relative', width: '100%', maxWidth: '540px' }}>
-                {/* Glow behind car */}
-                <div style={{
-                  position: 'absolute', bottom: '-20px', left: '50%', transform: 'translateX(-50%)',
-                  width: '70%', height: '60px',
-                  background: 'rgba(192,57,43,0.25)', filter: 'blur(30px)', borderRadius: '50%',
-                }} />
-                <Image
-                  src={slides[activeSlide].car}
-                  alt="Véhicule"
-                  width={540} height={380}
-                  style={{ width: '100%', height: 'auto', filter: 'drop-shadow(0 20px 40px rgba(0,0,0,0.7))' }}
-                  priority
-                />
               </div>
             </div>
           </div>
