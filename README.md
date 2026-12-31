@@ -35,7 +35,7 @@ flowchart LR
 | Membre | Rôle | Issues | Relecteur |
 | :--- | :--- | :--- | :--- |
 | Hiba | Dépôt et frontend | 1, 2, 3, 4 | Fadoua |
-| Responsable Backend & Docker | Backend et Docker | 5, 6, 7, 8 | Saad |
+| Ali | Backend et Docker | 5, 6, 7, 8 | Saad |
 | Fadoua | Tests et intégration continue | 9, 10, 11 | Hiba |
 | Saad | Livraison, sécurité et déploiement | 12, 13, 14, 15 | Responsable Backend & Docker |
 
